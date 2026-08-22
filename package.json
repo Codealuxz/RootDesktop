@@ -1,6 +1,6 @@
 {
   "name": "rootdesktop",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Root, la mascotte pixel art de MakersHub, vit sur votre bureau : compagnon animé, tamagotchi et assistant propulsé par Gemini.",
   "main": "src/main/main.js",
   "author": "Codealuxz",
