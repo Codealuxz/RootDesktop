@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file: data:; media-src data:; style-src 'self'; script-src 'self';"
+    />
+    <title>RootDesktop</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+
+    <div id="bubble" class="frame hidden">
+      <div id="bubble-text"></div>
+      <div id="bubble-typing" class="typing hidden"><i></i><i></i><i></i></div>
+      <form id="bubble-form" class="hidden" autocomplete="off">
+        <input
+          id="bubble-input"
+          type="text"
+          maxlength="500"
+          placeholder="Dis quelque chose à Root…"
+          spellcheck="false"
+        />
+        <button id="bubble-send" type="submit" title="Envoyer" aria-label="Envoyer">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M2 2 L14 8 L2 14 L4 8 Z" fill="currentColor"></path>
+          </svg>
+        </button>
+      </form>
+      <div id="bubble-tail"></div>
+    </div>
+
+    <div id="board-clip" class="board-clip hidden">
+      <div id="board" class="board">
+        <div id="board-text"></div>
+      </div>
+    </div>
+
+    <div id="menu" class="hidden"></div>
+
+    <div id="food-menu" class="frame interactive hidden">
+      <div class="frame-title">Qu'est-ce qu'il mange ?</div>
+      <div id="food-list"></div>
+    </div>
+
+    <div id="hud-drawer" class="hidden">
+      <div id="hud-handle" class="interactive" title="Tire pour ouvrir les jauges">
+        <span></span><span></span><span></span>
+      </div>
+      <div id="hud" class="frame">
+        <div class="hud-head">
+          <span>Root</span>
+          <span id="hud-age"></span>
+        </div>
+        <div id="hud-bars"></div>
+      </div>
+    </div>
+
+    <script src="lines.js"></script>
+    <script src="sprites.js"></script>
+    <script src="entity.js"></script>
+    <script src="voice.js"></script>
+    <script src="board.js"></script>
+    <script src="ui.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

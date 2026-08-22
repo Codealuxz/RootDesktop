@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file: data:; media-src data:; style-src 'self'; script-src 'self';"
+    />
+    <title>RootDesktop</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <section id="onboarding" class="hidden">
+      <div class="ob-art">
+        <canvas id="ob-sprite" width="20" height="20"></canvas>
+        <div class="ob-steps" id="ob-steps"></div>
+      </div>
+
+      <div class="ob-body">
+        <div class="ob-win">
+          <button id="ob-min" class="winbtn" type="button" title="Réduire">
+            <span class="ic" data-icon="minimize"></span>
+          </button>
+          <button id="ob-close" class="winbtn danger" type="button" title="Fermer">
+            <span class="ic" data-icon="close"></span>
+          </button>
+        </div>
+
+        <div class="ob-page" data-step="0">
+          <h1>Salut, moi c'est Root.</h1>
+          <p>
+            Je vais vivre en bas de ton écran, par-dessus tes fenêtres. Je marche, je m'assois, je dors, et tu
+            peux m'attraper à la souris pour me lancer où tu veux.
+          </p>
+          <ul class="ob-list">
+            <li>
+              <span class="ic" data-icon="temps"></span> J'ai quatre jauges : faim, énergie, humeur et
+              affection. Elles baissent en temps réel, même quand l'application est fermée.
+            </li>
+            <li>
+              <span class="ic" data-icon="alertes"></span> Si tu me négliges, je boude, je réclame, ou je
+              m'endors sur place.
+            </li>
+            <li>
+              <span class="ic" data-icon="info"></span> La plupart de mes réactions sont locales et ne coûtent
+              rien.
+            </li>
+          </ul>
+        </div>
+
+        <div class="ob-page hidden" data-step="1">
+          <h1>Donne-moi une voix.</h1>
+          <p>
+            Pour parler et pour regarder ton écran, j'ai besoin d'une clé API Gemini. Sans elle je vis quand
+            même sur ton bureau, mais je reste muet.
+          </p>
+          <div id="ob-saved" class="saved hidden">
+            <span class="ic" data-icon="check"></span>
+            <code id="ob-saved-key"></code>
+            <button id="ob-edit" class="ghost" type="button">Modifier</button>
+          </div>
+          <label class="field" id="ob-entry">
+            <span>Clé API</span>
+            <div class="row">
+              <input id="ob-key" type="password" placeholder="AIza…" spellcheck="false" autocomplete="off" />
+              <button id="ob-test" class="primary" type="button">Vérifier</button>
+            </div>
+          </label>
+          <p class="status" id="ob-key-status"></p>
+          <p class="hint">
+            Elle est enregistrée uniquement sur ce PC, jamais dans le code ni dans le dépôt.
+            <button id="ob-getkey" class="link" type="button">Obtenir une clé gratuite</button>
+          </p>
+        </div>
+
+        <div class="ob-page hidden" data-step="2">
+          <h1>Jusqu'où je vais ?</h1>
+          <p>Deux comportements que tu contrôles entièrement, et que tu pourras rechanger à tout moment.</p>
+          <label class="switch big">
+            <input id="ob-chat" type="checkbox" />
+            <span
+              ><b>Je parle spontanément</b
+              ><em>De temps en temps je lance une phrase sans que tu me demandes rien.</em></span
+            >
+          </label>
+          <label class="switch big">
+            <input id="ob-vision" type="checkbox" />
+            <span
+              ><b>Je regarde ton écran de moi-même</b
+              ><em
+                >Je capture l'écran sans que tu le demandes pour réagir à ce que tu fais. Rien n'est
+                enregistré sur le disque, tout part directement à Gemini. Désactivé par défaut.</em
+              ></span
+            >
+          </label>
+        </div>
+
+        <div class="ob-page hidden" data-step="3">
+          <h1>C'est tout bon.</h1>
+          <p>
+            Je suis déjà en bas de ton écran. Clique sur moi pour ouvrir mon menu : parler, me nourrir, me
+            caresser, jouer, me faire regarder l'écran.
+          </p>
+          <ul class="ob-list">
+            <li>
+              <span class="ic" data-icon="widget"></span> La poignée sur le bord droit ouvre mes jauges.
+            </li>
+            <li>
+              <span class="ic" data-icon="screen"></span> Lance-moi contre un mur, je m'accroche parfois et je
+              grimpe.
+            </li>
+            <li>
+              <span class="ic" data-icon="settings"></span> Cette fenêtre reste accessible depuis mon menu.
+            </li>
+          </ul>
+        </div>
+
+        <div class="ob-nav">
+          <button id="ob-back" class="ghost" type="button">Retour</button>
+          <button id="ob-skip" class="link" type="button">Passer</button>
+          <div class="spacer"></div>
+          <button id="ob-next" class="primary" type="button">Continuer</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="shell" class="hidden">
+      <header id="titlebar">
+        <div class="brand">
+          <canvas id="title-sprite" width="20" height="20"></canvas>
+          <div>
+            <strong>RootDesktop</strong>
+            <span id="version"></span>
+          </div>
+        </div>
+        <div class="win">
+          <button id="minimize" class="winbtn" type="button" title="Réduire">
+            <span class="ic" data-icon="minimize"></span>
+          </button>
+          <button id="close" class="winbtn danger" type="button" title="Fermer">
+            <span class="ic" data-icon="close"></span>
+          </button>
+        </div>
+      </header>
+
+      <div id="body">
+        <nav id="side">
+          <button class="nav" data-panel="brain">
+            <span class="ic" data-icon="unlock"></span>Configuration
+          </button>
+          <button class="nav" data-panel="behaviour">
+            <span class="ic" data-icon="alertes"></span>Comportement
+          </button>
+          <button class="nav" data-panel="voice"><span class="ic" data-icon="px-voice"></span>Voix</button>
+          <button class="nav" data-panel="display">
+            <span class="ic" data-icon="screen"></span>Affichage
+          </button>
+          <button class="nav" data-panel="pet">
+            <span class="ic" data-icon="profil"></span>État de Root
+          </button>
+          <div class="spacer"></div>
+          <button id="open-folder" class="nav small">
+            <span class="ic" data-icon="open"></span>Dossier de config
+          </button>
+          <button id="quit-app" class="nav small danger">
+            <span class="ic" data-icon="power"></span>Quitter Root
+          </button>
+        </nav>
+
+        <main id="content">
+          <section class="panel" data-panel="brain">
+            <h2>Configuration</h2>
+            <div class="group">Clé Gemini</div>
+            <div class="card">
+              <div id="key-saved" class="saved hidden">
+                <span class="ic" data-icon="check"></span>
+                <code id="saved-key"></code>
+                <button id="key-edit" class="ghost" type="button">Modifier</button>
+              </div>
+              <label class="field" id="key-entry">
+                <span>Clé API</span>
+                <div class="row">
+                  <input
+                    id="api-key"
+                    type="password"
+                    placeholder="AIza…"
+                    spellcheck="false"
+                    autocomplete="off"
+                  />
+                  <button id="toggle-key" class="ghost" type="button">Voir</button>
+                  <button id="test-key" class="primary" type="button">Tester</button>
+                </div>
+              </label>
+              <p class="hint" id="key-hint"></p>
+              <p class="status" id="key-status"></p>
+              <button id="get-key" class="link" type="button">Obtenir une clé</button>
+            </div>
+            <div class="card">
+              <label class="field">
+                <span>Modèle</span>
+                <select id="model"></select>
+              </label>
+              <p class="hint">
+                Un modèle « flash » suffit largement et consomme peu de quota. La liste se remplit une fois la
+                clé validée.
+              </p>
+            </div>
+            <div class="card wide">
+              <div class="gauge-row">
+                <span class="gauge-label">Appels du jour</span>
+                <div class="gauge-track" id="quota-track"></div>
+                <span class="gauge-value" id="quota-value"></span>
+              </div>
+              <p class="hint" id="quota-hint"></p>
+            </div>
+            <div class="card wide">
+              <p class="hint">Fichier de configuration</p>
+              <code id="config-path"></code>
+            </div>
+          </section>
+
+          <section class="panel hidden" data-panel="behaviour">
+            <h2>Comportement</h2>
+            <div class="group">Ce qu'il dit</div>
+            <div class="card wide">
+              <label class="switch big">
+                <input id="spontaneous-chat" type="checkbox" />
+                <span
+                  ><b>Root parle spontanément</b
+                  ><em>Il lance une phrase de lui-même de temps en temps.</em></span
+                >
+              </label>
+              <label class="field inline">
+                <span>Délai minimum entre deux phrases</span>
+                <div class="row tight">
+                  <input id="spontaneous-cooldown" type="number" min="1" max="240" step="1" /><em>min</em>
+                </div>
+              </label>
+            </div>
+            <div class="group">Ce qu'il voit</div>
+            <div class="card warn wide">
+              <label class="switch big">
+                <input id="spontaneous-vision" type="checkbox" />
+                <span
+                  ><b>Root regarde l'écran de lui-même</b
+                  ><em
+                    >Il capture l'écran sans que tu le demandes. La capture n'est jamais enregistrée sur le
+                    disque, elle part uniquement à Gemini. L'overlay se cache pendant la prise.</em
+                  ></span
+                >
+              </label>
+              <label class="field inline">
+                <span>Délai minimum entre deux regards</span>
+                <div class="row tight">
+                  <input id="vision-cooldown" type="number" min="1" max="240" step="1" /><em>min</em>
+                </div>
+              </label>
+              <button id="test-capture" class="ghost" type="button">Tester la capture d'écran</button>
+              <p class="status" id="capture-status"></p>
+              <img id="capture-preview" class="hidden" alt="Aperçu de la capture d'écran" />
+            </div>
+          </section>
+
+          <section class="panel hidden" data-panel="voice">
+            <h2>Voix</h2>
+            <div class="group">Moteur</div>
+            <div class="card portrait wide">
+              <canvas id="voice-root" width="20" height="20"></canvas>
+              <div class="portrait-text">
+                <label class="switch big">
+                  <input id="voice-enabled" type="checkbox" />
+                  <span
+                    ><b>Root parle à voix haute</b
+                    ><em>La synthèse est entièrement locale, rien ne sort du PC.</em></span
+                  >
+                </label>
+                <p class="hint" id="voice-engine"></p>
+              </div>
+            </div>
+            <div class="group">Réglages</div>
+            <div class="card wide">
+              <label class="field inline">
+                <span>Hauteur de la voix</span>
+                <div class="row">
+                  <input id="voice-pitch" type="range" min="0.85" max="1.4" step="0.01" /><em
+                    id="voice-pitch-val"
+                  ></em>
+                </div>
+              </label>
+              <label class="field inline">
+                <span>Débit</span>
+                <div class="row">
+                  <input id="voice-rate" type="range" min="0.6" max="1.3" step="0.01" /><em
+                    id="voice-rate-val"
+                  ></em>
+                </div>
+              </label>
+              <div class="row">
+                <button id="voice-test" class="ghost" type="button">Écouter un essai</button>
+                <button id="voice-reset" class="ghost" type="button">Valeurs d'origine</button>
+                <p class="status" id="voice-status"></p>
+              </div>
+              <p class="hint" id="voice-cache"></p>
+              <p class="hint">
+                Changer la hauteur ou le débit fait recalculer les voix une par une au fil de l'eau : la
+                première lecture de chaque phrase sera un peu plus lente.
+              </p>
+            </div>
+          </section>
+
+          <section class="panel hidden" data-panel="display">
+            <h2>Affichage</h2>
+            <div class="card wide">
+              <label class="field inline">
+                <span>Taille de Root</span>
+                <div class="row tight">
+                  <input id="scale" type="range" min="2" max="14" step="1" /><em id="scale-value"></em>
+                </div>
+              </label>
+              <label class="switch"
+                ><input id="status-panel" type="checkbox" /><span>Afficher la poignée des jauges</span></label
+              >
+              <div class="row">
+                <button id="recenter" class="ghost" type="button">Ramener Root au centre de l'écran</button>
+              </div>
+              <p class="hint">
+                Utile s'il est coincé derrière une fenêtre, accroché en haut d'un bord, ou sur un écran que tu
+                ne vois plus.
+              </p>
+              <label class="field">
+                <span>Écran</span>
+                <select id="display"></select>
+              </label>
+            </div>
+            <div class="card">
+              <label class="switch"
+                ><input id="no-gpu" type="checkbox" /><span>Désactiver l'accélération matérielle</span></label
+              >
+              <p class="hint">
+                À cocher seulement si l'overlay s'affiche noir ou reste invisible. Nécessite un redémarrage.
+              </p>
+            </div>
+          </section>
+
+          <section class="panel hidden" data-panel="pet">
+            <h2>État de Root</h2>
+            <div class="card portrait wide">
+              <canvas id="pet-root" width="20" height="20"></canvas>
+              <div class="portrait-text">
+                <b id="pet-mood"></b>
+                <em id="pet-age"></em>
+              </div>
+            </div>
+            <div class="card wide"><div id="gauges"></div></div>
+            <div class="card wide">
+              <div class="row">
+                <button id="clear-history" class="ghost" type="button">
+                  Effacer l'historique de conversation
+                </button>
+                <button id="reset-pet" class="danger" type="button">Réinitialiser Root</button>
+              </div>
+              <p class="hint">
+                Réinitialiser remet les jauges à leur valeur de départ et efface son âge. Irréversible.
+              </p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="settings.js"></script>
+  </body>
+</html>

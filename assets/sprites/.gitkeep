@@ -1,0 +1,4 @@
+Depose ici les spritesheets PNG de Root, avec exactement les noms listes dans
+../manifest.json (root-idle.png, root-walk.png, ...). Tant qu'un fichier est
+absent, un placeholder dessine en canvas prend le relais.
+Details complets : ../SPRITES-A-FAIRE.md

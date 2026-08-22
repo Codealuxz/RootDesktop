@@ -1,0 +1,278 @@
+{
+  "name": "root",
+  "source": "pixilart",
+  "animations": {
+    "pose_face": {
+      "file": "root-pose_face.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "pose_side": {
+      "file": "root-pose_side.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "idle": {
+      "file": "root-idle.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 4,
+      "fps": 4,
+      "loop": true,
+      "order": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0,
+        3
+      ]
+    },
+    "walk": {
+      "file": "root-walk.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 4,
+      "fps": 10,
+      "loop": true
+    },
+    "sit": {
+      "file": "root-sit.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 2,
+      "fps": 2,
+      "loop": true
+    },
+    "turn": {
+      "file": "root-turn.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 4,
+      "fps": 10,
+      "loop": false
+    },
+    "climb": {
+      "file": "root-climb.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 6,
+      "loop": true
+    },
+    "drag_shake": {
+      "file": "root-drag_shake.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 2,
+      "fps": 12,
+      "loop": true
+    },
+    "eat": {
+      "file": "root-eat.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 6,
+      "fps": 8,
+      "loop": false
+    },
+    "fall": {
+      "file": "root-fall.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 4,
+      "fps": 12,
+      "loop": true
+    },
+    "grabbed": {
+      "file": "root-grabbed.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "happy": {
+      "file": "root-happy.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 4,
+      "fps": 10,
+      "loop": true
+    },
+    "hungry": {
+      "file": "root-hungry.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 4,
+      "loop": true
+    },
+    "item_bubble": {
+      "file": "root-item_bubble.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "item_food": {
+      "file": "root-item_food.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "item_heart": {
+      "file": "root-item_heart.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 8,
+      "loop": true
+    },
+    "item_zzz": {
+      "file": "root-item_zzz.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 3,
+      "loop": true
+    },
+    "land": {
+      "file": "root-land.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "look_screen": {
+      "file": "root-look_screen.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 4,
+      "loop": true
+    },
+    "pet": {
+      "file": "root-pet.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "sad": {
+      "file": "root-sad.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 3,
+      "loop": true
+    },
+    "sleep": {
+      "file": "root-sleep.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 4,
+      "fps": 2,
+      "loop": true
+    },
+    "sulk": {
+      "file": "root-sulk.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 2,
+      "fps": 2,
+      "loop": true
+    },
+    "surprised": {
+      "file": "root-surprised.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "talk": {
+      "file": "root-talk.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "think": {
+      "file": "root-think.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 3,
+      "loop": true
+    },
+    "wave": {
+      "file": "root-wave.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "face_to_side": {
+      "file": "root-face_to_side.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "side_to_face": {
+      "file": "root-side_to_face.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "food_bread": {
+      "file": "root-food_bread.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "food_cake": {
+      "file": "root-food_cake.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "food_soup": {
+      "file": "root-food_soup.png",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    }
+  },
+  "roles": {
+    "heart": "item_heart",
+    "zzz": "item_zzz",
+    "bubble": "item_bubble",
+    "bubbleSlice": 6
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist*/
+out/
+build*/
+voices/
+vendor/
+assets/sprites/manifest.json
+package-lock.json

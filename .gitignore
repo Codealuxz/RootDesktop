@@ -1,0 +1,45 @@
+node_modules/
+dist*/
+out/
+build*/
+
+config.json
+config.local.json
+*.local.json
+.env
+.env.*
+secrets*.json
+*.key
+
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/
+.idea/
+
+scratch/
+tmp/
+*.tmp
+capture-test-result.*
+docs/demo-raw.*
+
+# outils d'atelier : seule la sonde sert à l'exécution,
+# et build-voices.js doit rester publié pour régénérer voices/
+scripts/*
+!scripts/win-probe.ps1
+!scripts/build-voices.js
+assets/SPRITES-A-FAIRE.md
+
+# voix pré-calculées (~100 Mo), régénérables via `npm run voices`
+voices/
+
+
+# planches de contrôle des sprites
+sprites-importes.png
+sprites-derives.png
+comparaison-import.png

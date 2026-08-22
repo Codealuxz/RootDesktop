@@ -1,0 +1,64 @@
+{
+  "name": "rootdesktop",
+  "version": "0.1.0",
+  "description": "Root, la mascotte pixel art de MakersHub, vit sur votre bureau : compagnon animé, tamagotchi et assistant propulsé par Gemini.",
+  "main": "src/main/main.js",
+  "author": "Codealuxz",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "voices": "node scripts/build-voices.js",
+    "format": "prettier --write \"src/**/*.{js,css,html}\" \"scripts/**/*.js\" \"assets/*.json\"",
+    "format:check": "prettier --check \"src/**/*.{js,css,html}\" \"scripts/**/*.js\" \"assets/*.json\"",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "dev.codealuxz.rootdesktop",
+    "productName": "RootDesktop",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "scripts/win-probe.ps1",
+      "config.example.json",
+      "LICENSE"
+    ],
+    "asarUnpack": [
+      "scripts/**"
+    ],
+    "extraResources": [
+      {
+        "from": "voices",
+        "to": "voices",
+        "filter": [
+          "**/*.wav"
+        ]
+      },
+      {
+        "from": "vendor/piper",
+        "to": "piper"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "RootDesktop"
+    }
+  },
+  "devDependencies": {
+    "electron": "^43.3.0",
+    "electron-builder": "^26.15.3",
+    "prettier": "^3.9.6"
+  }
+}

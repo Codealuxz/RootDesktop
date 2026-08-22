@@ -1,0 +1,20 @@
+{
+  "_comment": "Exemple de configuration. Le vrai config.json est cree au premier lancement dans %APPDATA%/RootDesktop/. Ne jamais commiter de cle API.",
+  "geminiApiKey": "",
+  "model": "gemini-2.5-flash",
+  "fallbackModel": "gemini-3.5-flash",
+  "spontaneousChat": true,
+  "spontaneousCooldownMinutes": 10,
+  "spontaneousVision": false,
+  "visionCooldownMinutes": 10,
+  "scale": 3,
+  "showStatusPanel": true,
+  "voiceEnabled": true,
+  "voicePitch": 1.12,
+  "voiceRate": 0.88,
+  "piperExe": "",
+  "piperModel": "",
+  "disableHardwareAcceleration": false,
+  "displayId": null,
+  "onboarded": false
+}
