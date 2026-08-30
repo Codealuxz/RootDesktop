@@ -4,6 +4,7 @@
 
 const { desktopCapturer, screen } = require('electron');
 const hub = require('./hub');
+const platform = require('./platform');
 
 const MAX_WIDTH = 1280;
 
@@ -40,6 +41,16 @@ function looksBlank(image) {
   }
 }
 
+function blankReason() {
+  if (platform.info().session === 'wayland') {
+    return (
+      'La capture est revenue entièrement noire. Sous Wayland, elle passe par le portail du bureau : ' +
+      'vérifie que xdg-desktop-portal et PipeWire sont installés, et autorise le partage quand il est demandé.'
+    );
+  }
+  return "La capture est revenue entièrement noire. L'accélération matérielle ou le pilote d'affichage bloque la capture.";
+}
+
 async function capture() {
   const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
   const size = targetSize(display);
@@ -74,11 +85,7 @@ async function capture() {
     }
 
     if (test.blank) {
-      return {
-        ok: false,
-        error:
-          "La capture est revenue entièrement noire. L'accélération matérielle ou le pilote d'affichage bloque la capture."
-      };
+      return { ok: false, error: blankReason() };
     }
 
     const image = source.thumbnail;

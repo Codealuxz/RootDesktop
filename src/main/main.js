@@ -12,7 +12,7 @@ const config = require('./config-store');
 const pet = require('./pet-store');
 const ipc = require('./ipc');
 const systemWatch = require('./system-watch');
-const windowsWatch = require('./windows-watch');
+const platform = require('./platform');
 
 const ROOT_DIR = path.join(__dirname, '..', '..');
 const TICK_MS = 60000;
@@ -36,6 +36,11 @@ if (!app.requestSingleInstanceLock()) {
 const early = readJson(path.join(app.getPath('userData'), 'config.json'), {});
 if (early.disableHardwareAcceleration || process.argv.includes('--no-gpu')) {
   app.disableHardwareAcceleration();
+}
+
+const OVERLAY_DELAY_MS = process.platform === 'linux' ? 150 : 0;
+if (process.platform === 'linux') {
+  app.commandLine.appendSwitch('enable-transparent-visuals');
 }
 
 // overlay
@@ -75,12 +80,16 @@ function createOverlay() {
 
   win.setAlwaysOnTop(true, 'screen-saver');
   win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-  win.setIgnoreMouseEvents(true, { forward: true });
+  win.setIgnoreMouseEvents(true, platform.mouseOptions());
   win.loadFile(path.join(__dirname, '..', 'renderer', 'pet', 'index.html'));
 
   win.once('ready-to-show', () => {
     win.showInactive();
     win.setAlwaysOnTop(true, 'screen-saver');
+    win.setIgnoreMouseEvents(true, platform.mouseOptions());
+    setTimeout(() => {
+      if (!win.isDestroyed()) win.setIgnoreMouseEvents(true, platform.mouseOptions());
+    }, 400);
   });
 
   win.on('close', (event) => {
@@ -148,7 +157,13 @@ function setupTray() {
   let image = source ? nativeImage.createFromPath(source) : nativeImage.createEmpty();
   if (!image.isEmpty()) image = image.resize({ width: 16, height: 16 });
 
-  const tray = new Tray(image);
+  let tray = null;
+  try {
+    tray = new Tray(image);
+  } catch (err) {
+    console.error('[barre système] icône indisponible sur ce bureau :', err.message);
+    return;
+  }
   tray.setToolTip('RootDesktop — Root vit sur ton bureau');
 
   const command = (type, value) => () => hub.toOverlay('root:command', { type, value });
@@ -256,8 +271,10 @@ function setupTray() {
     ])
   );
 
-  tray.on('click', command('open-chat'));
-  tray.on('double-click', openSettings);
+  if (process.platform !== 'linux') {
+    tray.on('click', command('open-chat'));
+    tray.on('double-click', openSettings);
+  }
   hub.setTray(tray);
 }
 
@@ -271,15 +288,18 @@ function quitApp() {
 
 // démarrage + arrêt
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   config.load();
   const loaded = pet.load();
   pet.save(true);
 
+  if (OVERLAY_DELAY_MS) await new Promise((resolve) => setTimeout(resolve, OVERLAY_DELAY_MS));
+
   createOverlay();
   setupTray();
   systemWatch.start();
-  windowsWatch.start();
+  platform.windows.start();
+  if (platform.usesCursorPolling()) platform.cursor.start();
   ipc.register({ openSettings, quitApp, relocateOverlay });
 
   setTimeout(() => {
@@ -325,6 +345,7 @@ app.on('before-quit', () => {
   if (tickTimer) clearInterval(tickTimer);
   if (saveTimer) clearInterval(saveTimer);
   systemWatch.stop();
-  windowsWatch.stop();
+  platform.windows.stop();
+  platform.cursor.stop();
   pet.save(true);
 });

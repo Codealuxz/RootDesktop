@@ -18,6 +18,7 @@ const DEFAULT_PITCH = 1.12;
 const DEFAULT_RATE = 0.88;
 
 let config = null;
+let platform = null;
 const sprites = { manifest: null, baseUrl: '' };
 const roots = {};
 let saveTimer = null;
@@ -304,6 +305,33 @@ function selectPanel(name) {
     .forEach((b) => b.classList.toggle('on', b.dataset.panel === name));
 }
 
+function platformMessage() {
+  if (!platform || platform.os !== 'linux') return '';
+  if (platform.session === 'wayland') {
+    return (
+      'Session Wayland détectée. Root vit sur le bureau, mais il ne peut ni lire ni déplacer les fenêtres ' +
+      'des autres applications : Wayland ne l’autorise pas. Pour retrouver ces interactions, choisis une ' +
+      'session Xorg à l’écran de connexion.'
+    );
+  }
+  if (platform.session !== 'x11') {
+    return 'Aucun serveur graphique détecté : Root ne verra pas les fenêtres ouvertes.';
+  }
+  if (platform.tiling) {
+    return (
+      'Gestionnaire de fenêtres en mosaïque détecté. Root peut marcher sur les fenêtres, mais les pousser ' +
+      'ne donnera rien : le gestionnaire les replace aussitôt.'
+    );
+  }
+  return 'Session Xorg détectée. Root lit et déplace les fenêtres normalement.';
+}
+
+function showPlatformNote() {
+  const message = platformMessage();
+  grab('platform-card').classList.toggle('hidden', !message);
+  grab('platform-note').textContent = message;
+}
+
 // voix
 
 function showVoiceTuning() {
@@ -318,7 +346,10 @@ async function refreshVoiceInfo() {
   const info = await api.voiceInfo();
   const engine = grab('voice-engine');
   if (!info.available) {
-    engine.textContent = 'Moteur neuronal introuvable : Root parle avec la voix de Windows.';
+    engine.textContent =
+      platform && platform.os === 'linux'
+        ? 'Moteur neuronal introuvable : Root se rabat sur les répliques déjà livrées en voix.'
+        : 'Moteur neuronal introuvable : Root parle avec la voix de Windows.';
   } else if (info.source === 'livré') {
     engine.textContent = "Voix neuronale livrée avec l'application. Rien à installer.";
   } else {
@@ -485,6 +516,7 @@ async function boot() {
 
   const data = await api.get();
   config = data.config;
+  platform = data.platform || null;
   sprites.manifest = data.manifest;
   sprites.baseUrl = data.assetsUrl;
 
@@ -497,6 +529,7 @@ async function boot() {
 
   grab('version').textContent = `v${data.version}`;
   grab('config-path').textContent = data.configPath;
+  showPlatformNote();
   refreshVoiceInfo();
 
   el.display.replaceChildren();

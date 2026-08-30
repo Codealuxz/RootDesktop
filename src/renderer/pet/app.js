@@ -20,6 +20,7 @@ const app = {
     ageDays: 0
   },
   display: null,
+  platform: null,
   pet: null,
   dpr: 1,
   interactive: false,
@@ -48,6 +49,7 @@ const app = {
   lastRescue: 0,
   windows: [],
   windowPlatforms: [],
+  lastRealPointer: 0,
   boardPlatform: null,
   boardTimer: null,
   scene: null,
@@ -442,6 +444,7 @@ function tick() {
 // click-through
 
 const HOVER_PADDING = 24;
+const REAL_POINTER_MS = 250;
 
 function refreshInteractive() {
   const nearRoot = app.pet ? app.pet.contains(app.pointer.x, app.pointer.y, HOVER_PADDING) : false;
@@ -1218,7 +1221,24 @@ function dragItem(item, event, keepVelocity) {
   refreshInteractive();
 }
 
+function onCursor(point) {
+  if (!point) return;
+  if (app.interactive && performance.now() - app.lastRealPointer < REAL_POINTER_MS) return;
+  app.pointer.x = point.x;
+  app.pointer.y = point.y;
+  refreshInteractive();
+}
+
 function onMouseMove(event) {
+  app.lastRealPointer = performance.now();
+  if (event.buttons === 0 && (app.pressing || app.dragging || app.draggingFood || app.draggingBall)) {
+    app.pressing = false;
+    app.dragging = false;
+    app.draggingFood = false;
+    app.draggingBall = false;
+    if (app.food) app.food.held = false;
+    if (app.ball) app.ball.held = false;
+  }
   app.pointer.x = event.clientX;
   app.pointer.y = event.clientY;
 
@@ -1564,6 +1584,7 @@ async function boot() {
   const data = await api.bootstrap();
   app.config = data.config;
   app.display = data.display;
+  app.platform = data.platform || null;
   app.gauges = data.pet;
 
   await window.RD.sprites.init(data.manifest, data.assetsUrl);
@@ -1637,6 +1658,7 @@ async function boot() {
   api.onSystem(onSystemEvent);
   api.onCommand(onCommand);
   api.onWindows(onWindows);
+  api.onCursor(onCursor);
   api.onSay((payload) => say(payload && payload.text, { duration: 7000 }));
 
   watchBattery();

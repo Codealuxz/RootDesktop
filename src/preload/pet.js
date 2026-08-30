@@ -10,7 +10,8 @@ const EVENTS = {
   onSystem: 'system:event',
   onSay: 'root:say',
   onCommand: 'root:command',
-  onWindows: 'windows:list'
+  onWindows: 'windows:list',
+  onCursor: 'cursor:move'
 };
 
 const api = {

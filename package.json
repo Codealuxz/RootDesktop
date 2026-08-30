@@ -1,6 +1,6 @@
 {
   "name": "rootdesktop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Root, la mascotte pixel art de MakersHub, vit sur votre bureau : compagnon animé, tamagotchi et assistant propulsé par Gemini.",
   "main": "src/main/main.js",
   "author": "Codealuxz",
@@ -10,9 +10,11 @@
     "start": "electron .",
     "dev": "electron . --dev",
     "voices": "node scripts/build-voices.js",
+    "doctor": "electron scripts/x11-doctor.js",
     "format": "prettier --write \"src/**/*.{js,css,html}\" \"scripts/**/*.js\" \"assets/*.json\"",
     "format:check": "prettier --check \"src/**/*.{js,css,html}\" \"scripts/**/*.js\" \"assets/*.json\"",
-    "dist": "electron-builder --win --publish never"
+    "dist": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
   },
   "build": {
     "appId": "dev.codealuxz.rootdesktop",
@@ -37,10 +39,6 @@
         "filter": [
           "**/*.wav"
         ]
-      },
-      {
-        "from": "vendor/piper",
-        "to": "piper"
       }
     ],
     "win": {
@@ -48,17 +46,60 @@
         "nsis",
         "portable"
       ],
-      "icon": "assets/icon.png"
+      "icon": "assets/icon.png",
+      "extraResources": [
+        {
+          "from": "vendor/piper",
+          "to": "piper"
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "shortcutName": "RootDesktop"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "synopsis": "Root, la mascotte pixel art qui vit sur votre bureau",
+      "desktop": {
+        "entry": {
+          "Name": "RootDesktop",
+          "Comment": "Root vit sur votre bureau",
+          "Categories": "Utility;",
+          "StartupNotify": "false"
+        }
+      },
+      "extraResources": [
+        {
+          "from": "vendor/piper-linux-x64",
+          "to": "piper"
+        }
+      ]
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0"
+      ]
     }
   },
   "devDependencies": {
-    "electron": "^43.3.0",
+    "electron": "42.7.0",
     "electron-builder": "^26.15.3",
     "prettier": "^3.9.6"
+  },
+  "dependencies": {
+    "x11": "^4.0.1"
   }
 }

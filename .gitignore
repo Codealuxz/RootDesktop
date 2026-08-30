@@ -33,6 +33,7 @@ docs/demo-raw.*
 scripts/*
 !scripts/win-probe.ps1
 !scripts/build-voices.js
+!scripts/x11-doctor.js
 assets/SPRITES-A-FAIRE.md
 
 # voix pré-calculées (~100 Mo), régénérables via `npm run voices`

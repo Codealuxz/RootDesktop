@@ -8,6 +8,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const path = require('path');
 const config = require('./config-store');
+const piperPaths = require('./platform/piper');
 
 const MODEL = 'fr_FR-tom-medium.onnx';
 const MAX_CHARS = 400;
@@ -15,8 +16,9 @@ const MAX_CHARS = 400;
 const DEFAULT_PITCH = 1.12;
 const DEFAULT_RATE = 0.88;
 
+const ROOT_DIR = path.join(__dirname, '..', '..');
 const SHIPPED_DIR = path.join(process.resourcesPath || '', 'piper');
-const VENDOR_DIR = path.join(__dirname, '..', '..', 'vendor', 'piper');
+const VENDOR_DIRS = piperPaths.vendorDirs(ROOT_DIR);
 
 let resolved = null;
 
@@ -40,10 +42,12 @@ function locate() {
   if (resolved !== null) return resolved;
 
   const cfg = config.get();
+  const exeName = piperPaths.binaryName();
+  const dirs = [SHIPPED_DIR, ...VENDOR_DIRS, path.join(app.getPath('userData'), 'piper')];
   const candidates = [
     { exe: cfg.piperExe, model: cfg.piperModel },
-    ...[SHIPPED_DIR, VENDOR_DIR, path.join(app.getPath('userData'), 'piper')].map((dir) => ({
-      exe: path.join(dir, 'piper.exe'),
+    ...dirs.map((dir) => ({
+      exe: path.join(dir, exeName),
       model: path.join(dir, MODEL)
     }))
   ];
@@ -177,7 +181,8 @@ function count(dir) {
 function info() {
   const found = locate();
   const { pitch, lengthScale } = tuning();
-  const livre = found && (found.exe.startsWith(SHIPPED_DIR) || found.exe.startsWith(VENDOR_DIR));
+  const livre =
+    found && (found.exe.startsWith(SHIPPED_DIR) || VENDOR_DIRS.some((d) => found.exe.startsWith(d)));
   return {
     available: Boolean(found),
     source: found ? (livre ? 'livré' : 'installé') : 'aucune',

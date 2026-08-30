@@ -12,6 +12,7 @@ const pet = require('./pet-store');
 const gemini = require('./gemini');
 const vision = require('./vision');
 const voicePiper = require('./voice-piper');
+const platform = require('./platform');
 
 const SPRITES_DIR = path.join(__dirname, '..', '..', 'assets', 'sprites');
 
@@ -53,14 +54,16 @@ function register({ openSettings, quitApp, relocateOverlay }) {
       pet: pet.get(),
       manifest: sprites.manifest,
       assetsUrl: sprites.baseUrl,
-      display: displayInfo()
+      display: displayInfo(),
+      platform: platform.info()
     };
   });
 
   ipcMain.on('overlay:interactive', (event, interactive) => {
     const win = hub.getOverlay();
     if (!win) return;
-    win.setIgnoreMouseEvents(!interactive, { forward: true });
+    win.setIgnoreMouseEvents(!interactive, platform.mouseOptions());
+    platform.cursor.setInteractive(Boolean(interactive));
   });
 
   // jauges et actions du tamagotchi
@@ -134,12 +137,12 @@ function register({ openSettings, quitApp, relocateOverlay }) {
 
   ipcMain.on('windows:action', (event, payload) => {
     if (!payload || !payload.command) return;
-    require('./windows-watch').act(payload.command, payload.id);
+    platform.windows.act(payload.command, payload.id);
   });
 
   ipcMain.on('windows:move', (event, payload) => {
     if (!payload || !Number.isFinite(payload.x) || !Number.isFinite(payload.y)) return;
-    require('./windows-watch').move(payload.id, payload.x, payload.y);
+    platform.windows.move(payload.id, payload.x, payload.y);
   });
 
   ipcMain.handle('voice:speak', (event, payload) =>
@@ -169,7 +172,8 @@ function register({ openSettings, quitApp, relocateOverlay }) {
       usage: gemini.getUsage(),
       version: appVersion(),
       manifest: sprites.manifest,
-      assetsUrl: sprites.baseUrl
+      assetsUrl: sprites.baseUrl,
+      platform: platform.info()
     };
   });
 

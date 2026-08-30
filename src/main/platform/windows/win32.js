@@ -1,4 +1,4 @@
-// windows-watch.js les fenêtres ouvertes lues par win-probe.ps1
+// win32.js les fenêtres ouvertes lues par win-probe.ps1
 
 'use strict';
 
@@ -6,10 +6,10 @@ const { spawn, execFile } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const hub = require('./hub');
+const hub = require('../../hub');
 
 const PROBE = path
-  .join(__dirname, '..', '..', 'scripts', 'win-probe.ps1')
+  .join(__dirname, '..', '..', '..', '..', 'scripts', 'win-probe.ps1')
   .replace(`${path.sep}app.asar${path.sep}`, `${path.sep}app.asar.unpacked${path.sep}`);
 const PS_ARGS = ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass'];
 const CMD_FILE = path.join(os.tmpdir(), `rootdesktop-cmd-${process.pid}.txt`);

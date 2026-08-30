@@ -7,6 +7,7 @@ const { execFile } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const piperPaths = require('../src/main/platform/piper');
 
 const ROOT = path.join(__dirname, '..');
 const MODEL = 'fr_FR-tom-medium.onnx';
@@ -22,11 +23,12 @@ function locate() {
       model: process.env.PIPER_MODEL || path.join(path.dirname(process.env.PIPER_EXE), MODEL)
     });
   }
-  const shipped = path.join(ROOT, 'vendor', 'piper');
-  candidates.push({
-    exe: path.join(shipped, 'piper.exe'),
-    model: path.join(shipped, MODEL)
-  });
+  for (const dir of piperPaths.vendorDirs(ROOT)) {
+    candidates.push({
+      exe: path.join(dir, piperPaths.binaryName()),
+      model: path.join(dir, MODEL)
+    });
+  }
 
   for (const c of candidates) {
     if (fs.existsSync(c.exe) && fs.existsSync(c.model)) return c;
@@ -48,7 +50,7 @@ function raisePitch(file) {
 
 const piper = locate();
 if (!piper) {
-  console.error(`Piper introuvable dans vendor/piper (il faut piper.exe et ${MODEL}).`);
+  console.error(`Piper introuvable dans vendor/ (il faut ${piperPaths.binaryName()} et ${MODEL}).`);
   console.error(
     'Pour pointer une autre installation : PIPER_EXE=... PIPER_MODEL=... node scripts/build-voices.js'
   );
